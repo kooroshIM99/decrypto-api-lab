@@ -5,6 +5,7 @@
 # LICENSE file in the root directory of this source tree.
 
 import hydra
+from dotenv import load_dotenv
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
@@ -14,6 +15,7 @@ from src.types import APIModel, ExperimentConfig
 
 @hydra.main(version_base=None, config_path="config/examples", config_name="local")
 def main(cfg: ExperimentConfig):
+    load_dotenv()
     print(OmegaConf.to_yaml(cfg))
 
     if hasattr(cfg, "override_model_seed") and cfg.override_model_seed:

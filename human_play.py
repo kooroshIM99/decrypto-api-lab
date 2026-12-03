@@ -9,6 +9,7 @@ import pickle as pkl
 from datetime import datetime
 
 import hydra
+from dotenv import load_dotenv
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
@@ -20,6 +21,7 @@ from src.types import APIModel, HumanExperimentConfig
     version_base=None, config_path="config/human_play", config_name="play_with_llama"
 )
 def main(cfg: HumanExperimentConfig):
+    load_dotenv()
     print(OmegaConf.to_yaml(cfg))
 
     if hasattr(cfg, "override_model_seed") and cfg.override_model_seed:

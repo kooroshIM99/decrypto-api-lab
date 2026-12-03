@@ -10,10 +10,8 @@ import pickle
 import warnings
 import zipfile
 
-import gensim.downloader as api
 import numpy as np
 import requests
-import torch
 
 # from env import Decrypto
 from numpy import dot
@@ -26,6 +24,8 @@ logging.basicConfig(level=logging.WARNING)
 
 # logging.basicConfig(level=logging.INFO)
 def preprocess_word2vec(data_dir=None):
+    import gensim.downloader as api
+
     pickle_path = f"{data_dir}/word2vec_embeddings.pickle"
     txt_path = f"{data_dir}/word2vec_vocabulary.txt"
     file_path = f"{data_dir}/word2vec_embeddings.npy"
@@ -215,6 +215,7 @@ class EmbeddingBaseline:
         model_embeddings=None,
         global_guess=False,
         vocab_to_idx=None,
+        embedding_lookup=None,
     ):
         self.role = role
         self.smart_encoder = smart_encoder
@@ -237,10 +238,13 @@ class EmbeddingBaseline:
         self.seed = seed
         self.global_guess = global_guess
         self.vocab_to_idx = vocab_to_idx
+        self.embedding_lookup = embedding_lookup
         if hint_words:
             self.hint_embeddings = self.precompute_hint_embeddings(hint_words)
 
     def get_embedding(self, word):
+        if self.embedding_lookup is not None:
+            return self.embedding_lookup(word)
         if self.model_name.lower() in ["glove", "word2vec"]:
             if word in self.vocab_to_idx.keys():
                 idx = self.vocab_to_idx[word]
@@ -248,6 +252,8 @@ class EmbeddingBaseline:
             else:
                 return np.ones(300)
         else:
+            import torch
+
             inputs = self.tokenizer(word, return_tensors="pt")
             with torch.no_grad():
                 outputs = self.model(**inputs)

@@ -1,0 +1,17 @@
+defaults:
+  - override hydra/job_logging: disabled
+
+_target_: src.types.ExperimentConfig
+num_episodes: 1
+env_seed: [0]
+verbose: true
+exp_name: api_llm_example
+confirm_include_api_models: true
+models:
+  - _target_: src.types.OpenAIModel
+    model_key: ${oc.env:LLM_MODEL_NAME}
+    model_id: ${oc.env:LLM_MODEL_NAME}
+    api_key_name: LLM_API_KEY
+    api_host_name: LLM_BASE_URL
+    temperature: 0.6
+    max_tokens: 750

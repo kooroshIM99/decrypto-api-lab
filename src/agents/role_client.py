@@ -11,10 +11,8 @@ from random import sample
 import anthropic
 import numpy as np
 from dotenv import load_dotenv
-from litellm import completion
 from openai import AzureOpenAI, OpenAI
 
-from src.agents.embedding_baseline import EmbeddingBaseline
 from src.env import get_system_prompt
 from src.types import AnthropicModel, APIModel, BaselineModel, LocalModel, OpenAIModel
 from src.utils.json_utils import extract_json_answer
@@ -35,6 +33,8 @@ class LiteClient:
         self.num_retries = num_retries
 
     def completion_create(self, model, messages, max_tokens, temperature, seed):
+        from litellm import completion
+
         response = completion(
             model=f"{self.provider_route}{model}",
             messages=messages,
@@ -79,7 +79,16 @@ def initialize_client(model):
                     azure_endpoint=f"https://{os.getenv(model.api_host_name)}",
                 )
             else:
-                client = OpenAI(api_key=api_key)
+                api_base = None
+                if model.api_host_name:
+                    api_base = os.getenv(model.api_host_name)
+                    if not api_base:
+                        raise ValueError(
+                            f"Missing API base URL environment variable: {model.api_host_name}"
+                        )
+                    if not api_base.startswith(("https://", "http://")):
+                        api_base = f"https://{api_base}"
+                client = OpenAI(api_key=api_key, base_url=api_base, timeout=60.0)
     elif isinstance(model, LocalModel):
         url = sample(model.urls, k=1)[0]
         client = OpenAI(api_key="dummy_key", base_url=url)
@@ -133,6 +142,8 @@ class RoleClient:
             self.history = [{"role": "system", "content": self.system_prompt}]
 
         if isinstance(model, BaselineModel):
+            from src.agents.embedding_baseline import EmbeddingBaseline
+
             self.is_baseline = True
             self.baseline_data_dir = baseline_data_dir
             self.k = model.baseline_k if hasattr(model, "baseline_k") else None

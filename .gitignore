@@ -11,3 +11,43 @@ results/
 *.ipynb_checkpoints*
 *.swp
 .env
+.venv/
+__pycache__/
+outputs/
+game_transcripts/
+!viewer/index.html
+!viewer/assets/*OFL.txt
+
+# Local credentials and provider state
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+# Dependencies and build caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.next/
+.turbo/
+.cache/
+.wrangler/
+.vinext/
+.langgraph_api/
+dist/
+*.tsbuildinfo
+.DS_Store
+# Generated user sessions and runtime files
+*.log
+.mini-codex/
+work/
+traces/

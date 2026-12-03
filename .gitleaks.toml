@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact non-secret model identifier and browser storage slot"
+regexTarget = "secret"
+regexes = ['^qwen3\.8-27b-nothink$', '^mir_phase3_qrels_labels_v1$']

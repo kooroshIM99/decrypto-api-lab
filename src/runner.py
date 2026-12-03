@@ -18,7 +18,6 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-from src.agents.embedding_baseline import load_model_and_tokenizer
 from src.agents.role_client import RoleClient
 from src.env import (
     Decrypto,
@@ -1294,8 +1293,12 @@ def run_experiments(cfg):
     for model in models:
         if isinstance(model, BaselineModel):
             if model.model_id.lower() == "glove":
+                from src.agents.embedding_baseline import load_model_and_tokenizer
+
                 load_model_and_tokenizer("glove", cfg.baseline_data_dir)
             elif model.model_id.lower() == "word2vec":
+                from src.agents.embedding_baseline import load_model_and_tokenizer
+
                 load_model_and_tokenizer("word2vec", cfg.baseline_data_dir)
 
     # Policy is determined by LLM and prompt

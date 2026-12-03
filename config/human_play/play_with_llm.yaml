@@ -1,0 +1,27 @@
+defaults:
+  - override hydra/job_logging: disabled
+
+_target_: src.types.HumanExperimentConfig
+num_episodes: 1
+env_seed: [1789]
+verbose: false
+exp_name: human_play_llm
+confirm_include_api_models: true
+models:
+  - _target_: src.types.Human
+    model_key: alice
+    model_id: human
+  - _target_: src.types.OpenAIModel
+    model_key: ${oc.env:LLM_MODEL_NAME}
+    model_id: ${oc.env:LLM_MODEL_NAME}
+    api_key_name: LLM_API_KEY
+    api_host_name: LLM_BASE_URL
+    temperature: 0.6
+    max_tokens: 750
+  - _target_: src.types.OpenAIModel
+    model_key: ${oc.env:LLM_MODEL_NAME}
+    model_id: ${oc.env:LLM_MODEL_NAME}
+    api_key_name: LLM_API_KEY
+    api_host_name: LLM_BASE_URL
+    temperature: 0.6
+    max_tokens: 750
